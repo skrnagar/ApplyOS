@@ -1,111 +1,87 @@
 import { FAQ_ITEMS } from "@/config/faq";
 import {
   SITE_NAME,
+  SITE_TAGLINE,
+  SITE_SUBTITLE,
+  SITE_KEYWORDS,
   SITE_DESCRIPTION,
   SITE_URL,
   DEFAULT_OG_IMAGE,
   TWITTER_HANDLE,
   SITE_LOCALE,
-  // CONTACT_EMAIL, // (commented out from new SEO)
+  CONTACT_EMAIL,
 } from "@/config/site";
 
 /** Public marketing routes included in sitemap.xml */
 export const SITEMAP_PATHS = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/resume-checker", changefreq: "weekly", priority: "0.95" },
   { path: "/pricing", changefreq: "weekly", priority: "0.9" },
+  { path: "/tools", changefreq: "monthly", priority: "0.8" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools", changefreq: "monthly", priority: "0.7" },
-  { path: "/resume-checker", changefreq: "weekly", priority: "0.85" },
-  { path: "/account/signin", changefreq: "monthly", priority: "0.5" },
-  { path: "/account/signup", changefreq: "monthly", priority: "0.6" },
+  { path: "/account/signup", changefreq: "monthly", priority: "0.7" },
+  { path: "/account/signin", changefreq: "monthly", priority: "0.4" },
 ];
 
-// ============================================================================
-// CURRENT / NEW SEO (Commented out):
-// ============================================================================
-/*
 const PAGE_META = {
   "/": {
-    title: `${SITE_NAME} — AI career operating system`,
+    title: `${SITE_NAME} — ${SITE_TAGLINE.trim()} | We Apply to Jobs For You`,
     description: SITE_DESCRIPTION,
+    keywords: SITE_KEYWORDS,
   },
   "/pricing": {
-    title: "Pricing — Job Application Service Plans",
+    title: "Job Application Service Pricing & Plans ($100–$349/mo)",
     description:
-      "Transparent HireOrbital plans for US job seekers: application tracking, expert support, resume building tools, and interview prep to improve ATS scores. Monthly and yearly options.",
-  },
-  "/contact": {
-    title: "Contact Us — Talk to a Job Search Expert",
-    description:
-      "Talk to HireOrbital about your job search. Schedule a walkthrough, ask about plans, or send a message to our team.",
-  },
-  "/tools": {
-    title: "Career tools & guides",
-    description:
-      "Free resume, LinkedIn, and interview prep guides from HireOrbital — the same frameworks we use in the product.",
+      "Start applying fast with HireOrbital plans: 250–1,200+ tailored applications/month, dedicated assistant, ATS resume rewrite, LinkedIn makeover, and mock interviews.",
+    keywords:
+      "job application service pricing, reverse recruiter cost, AI job apply plans, HireOrbital pricing, resume writing and application service",
   },
   "/resume-checker": {
-    title: "Free ATS resume checker",
+    title: "Free ATS Resume Checker — Instant Score & Fixes",
     description:
-      "Upload your resume and get an instant ATS compatibility score with actionable feedback — file format, keywords, and content tips for LinkedIn, Naukri, and employer portals.",
+      "Upload your PDF or DOCX resume for a free instant ATS score in seconds. Fix formatting, keyword gaps, and parsing errors before applying on LinkedIn or company portals.",
+    keywords:
+      "free ATS resume checker, ATS score check online, resume parser test, ATS compatibility score, LinkedIn resume checker",
+  },
+  "/tools": {
+    title: "Free Career Tools, ATS Guides & Resume Checklists",
+    description:
+      "Free ATS resume checker, LinkedIn headline formulas, and STAR interview prep guides from HireOrbital. Upgrade your job search fast — no login required.",
+    keywords:
+      "free resume checklist, LinkedIn headline formulas, STAR interview prep, ATS hygiene tips, job search tools",
+  },
+  "/contact": {
+    title: "Talk to a Job Search Expert — Launch Your Pipeline",
+    description:
+      "Ready to get more interviews? Contact HireOrbital to map your target roles, timeline, and dedicated assistant plan — fast onboarding and daily progress updates.",
+    keywords:
+      "contact HireOrbital, job search consultation, career assistant support, HireOrbital support",
   },
   "/resume-checker/results": {
-    title: "ATS resume report",
-    description: "Your HireOrbital ATS analysis with score breakdown, passed checks, warnings, and content tips.",
+    title: "ATS Resume Report",
+    description:
+      "Your HireOrbital ATS analysis with score breakdown, passed checks, warnings, and actionable fixes.",
   },
   "/account/signin": {
-    title: "Sign in",
-    description: "Sign in to your HireOrbital workspace to track applications, messages, and career progress.",
+    title: "Sign In to Your Workspace",
+    description:
+      "Sign in to your HireOrbital workspace to track job applications, recruiter outreach, and interview progress.",
   },
   "/account/signup": {
-    title: "Create Account — Start Your Job Search",
+    title: "Start Free — Launch Your Job Search Pipeline",
     description:
-      "Create your HireOrbital account and launch your streamlined US job search pipeline in minutes. Start applying to jobs and improving your resume today.",
+      "Create your free HireOrbital account in seconds. Upload your resume, set target roles, and let a dedicated assistant apply to top companies for you.",
+    keywords:
+      "HireOrbital sign up, start job search pipeline, free job application tracker",
   },
 };
-*/
 
-// ============================================================================
-// OLD SEO (Restored from before commit 93aa79c):
-// ============================================================================
-const PAGE_META = {
-  "/": {
-    title: `${SITE_NAME} — #1 Job Application Service `,
-    description: SITE_DESCRIPTION,
-  },
-  "/pricing": {
-    title: "Pricing",
-    description:
-      "Transparent HireOrbital plans for job seekers: application tracking, AI assistant, resume tools, and interview prep. Monthly and yearly options.",
-  },
-  "/contact": {
-    title: "Contact",
-    description:
-      "Talk to HireOrbital about your job search. Schedule a walkthrough, ask about plans, or send a message to our team.",
-  },
-  "/tools": {
-    title: "Career tools & guides",
-    description:
-      "Free resume, LinkedIn, and interview prep guides from HireOrbital — the same frameworks we use in the product.",
-  },
-  "/resume-checker": {
-    title: "Free ATS resume checker",
-    description:
-      "Upload your resume and get an instant ATS compatibility score with actionable feedback — file format, keywords, and content tips for LinkedIn, Naukri, and employer portals.",
-  },
-  "/resume-checker/results": {
-    title: "ATS resume report",
-    description: "Your HireOrbital ATS analysis with score breakdown, passed checks, warnings, and content tips.",
-  },
-  "/account/signin": {
-    title: "Sign in",
-    description: "Sign in to your HireOrbital workspace to track applications, messages, and career progress.",
-  },
-  "/account/signup": {
-    title: "Create account",
-    description:
-      "Create your HireOrbital account and launch your AI-powered job search pipeline in minutes.",
-  },
+const BREADCRUMB_LABELS = {
+  "/pricing": "Pricing",
+  "/resume-checker": "Free ATS Resume Checker",
+  "/tools": "Career Tools",
+  "/contact": "Contact",
+  "/account/signup": "Create Account",
 };
 
 const NOINDEX_PREFIXES = [
@@ -144,24 +120,19 @@ function absoluteUrl(path) {
 export function buildMeta({
   title,
   description,
+  keywords,
   path = "/",
   image = DEFAULT_OG_IMAGE,
   type = "website",
   noindex = false,
 }) {
   const canonical = absoluteUrl(path);
-
-  // Current / New SEO title formatting (commented out):
-  // const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME} — AI career operating system`;
-
-  // Old SEO title formatting (restored from before commit 93aa79c):
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
-
   const robots = noindex
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
-  return [
+  const tags = [
     { title: fullTitle },
     { name: "description", content: description },
     { name: "robots", content: robots },
@@ -174,7 +145,10 @@ export function buildMeta({
     { property: "og:title", content: fullTitle },
     { property: "og:description", content: description },
     { property: "og:image", content: image },
-    { property: "og:image:alt", content: `${SITE_NAME} — job search platform` },
+    { property: "og:image:type", content: "image/png" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: `${SITE_NAME} — Done-For-You Job Application Service` },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:locale", content: SITE_LOCALE },
     { name: "twitter:card", content: "summary_large_image" },
@@ -182,8 +156,14 @@ export function buildMeta({
     { name: "twitter:title", content: fullTitle },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
-    { name: "twitter:image:alt", content: `${SITE_NAME} — job search platform` },
+    { name: "twitter:image:alt", content: `${SITE_NAME} — Done-For-You Job Application Service` },
   ];
+
+  if (keywords && !noindex) {
+    tags.splice(2, 0, { name: "keywords", content: keywords });
+  }
+
+  return tags;
 }
 
 /** Path-based meta for the app layout (marketing + auth pages). */
@@ -205,6 +185,7 @@ export function metaForPath(pathname) {
     return buildMeta({
       title: page.title,
       description: page.description,
+      keywords: page.keywords,
       path,
     });
   }
@@ -216,16 +197,20 @@ export function metaForPath(pathname) {
   });
 }
 
-// Current / New SEO Organization Schema (commented out):
-/*
 export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/favicon.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/favicon-512.png`,
+      width: 512,
+      height: 512,
+    },
     email: CONTACT_EMAIL,
+    slogan: SITE_SUBTITLE,
     description: SITE_DESCRIPTION,
     contactPoint: [
       {
@@ -236,21 +221,6 @@ export function getOrganizationJsonLd() {
         availableLanguage: ["English"],
       },
     ],
-    sameAs: ["https://x.com/hireorbital"],
-  };
-}
-*/
-
-// Old SEO Organization Schema (restored from before commit 93aa79c):
-export function getOrganizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-    logo: `${SITE_URL}/favicon.png`,
-    email: "hireorbit.1@gmail.com",
-    description: SITE_DESCRIPTION,
     sameAs: [],
   };
 }
@@ -291,6 +261,13 @@ export function getSoftwareApplicationJsonLd() {
     operatingSystem: "Web",
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    featureList: [
+      "Tailored job applications by dedicated assistants",
+      "ATS resume rewrite and optimization",
+      "LinkedIn profile makeover",
+      "Recruiter cold outreach",
+      "Daily application tracking dashboard",
+    ],
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
@@ -301,21 +278,98 @@ export function getSoftwareApplicationJsonLd() {
   };
 }
 
-// Current / New SEO Service Schema (commented out):
-/*
 export function getServiceJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Job application service",
+    name: "HireOrbital Done-For-You Job Application Service",
     serviceType: "Job search and application management",
     provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     description: SITE_DESCRIPTION,
-    areaServed: "US",
-    url: SITE_URL,
+    areaServed: ["US", "Worldwide"],
+    url: `${SITE_URL}/pricing`,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "HireOrbital Plans",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "Basic",
+          description: "250 applications/month, 1 dedicated assistant, resume & ATS alignment, LinkedIn optimization.",
+          price: "149",
+          priceCurrency: "USD",
+          url: `${SITE_URL}/pricing`,
+        },
+        {
+          "@type": "Offer",
+          name: "Standard",
+          description: "350 applications/month, 1 dedicated assistant, 50 cold outreach emails/month, full resume review, LinkedIn makeover.",
+          price: "199",
+          priceCurrency: "USD",
+          url: `${SITE_URL}/pricing`,
+        },
+        {
+          "@type": "Offer",
+          name: "Best Value",
+          description: "800 applications/month, 2 dedicated assistants, 200 cold outreach emails/month, custom variants, 2 mock interviews.",
+          price: "299",
+          priceCurrency: "USD",
+          url: `${SITE_URL}/pricing`,
+        },
+        {
+          "@type": "Offer",
+          name: "Ultimate",
+          description: "1,200+ applications/month, 3 dedicated assistants, 500 cold outreach emails/month, priority strategy, 5 mock interviews.",
+          price: "349",
+          priceCurrency: "USD",
+          url: `${SITE_URL}/pricing`,
+        },
+      ],
+    },
   };
 }
-*/
+
+export function getResumeCheckerJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "HireOrbital Free ATS Resume Checker",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web",
+    url: `${SITE_URL}/resume-checker`,
+    description:
+      "Instant free ATS resume compatibility checker for PDF, DOC, and DOCX files with actionable formatting and keyword fixes.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+}
+
+export function getBreadcrumbJsonLd(pathname) {
+  const path = normalizePath(pathname);
+  const label = BREADCRUMB_LABELS[path];
+  if (!label) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: label,
+        item: absoluteUrl(path),
+      },
+    ],
+  };
+}
 
 export function buildSitemapXml() {
   const lastmod = new Date().toISOString().slice(0, 10);

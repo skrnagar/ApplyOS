@@ -1,20 +1,28 @@
 import {
+  getBreadcrumbJsonLd,
   getFaqPageJsonLd,
   getOrganizationJsonLd,
-  // getServiceJsonLd, // (commented out from new SEO)
+  getResumeCheckerJsonLd,
+  getServiceJsonLd,
   getSoftwareApplicationJsonLd,
   getWebSiteJsonLd,
 } from "@/utils/seo";
 
-/** JSON-LD in document head (Organization + WebSite + product; FAQ on homepage only). */
+/** JSON-LD in document head (Organization + WebSite + SoftwareApplication + route-specific schemas). */
 export default function StructuredData({ pathname = "/" }) {
   const graphs = [getOrganizationJsonLd(), getWebSiteJsonLd(), getSoftwareApplicationJsonLd()];
-  if (pathname === "/" || pathname === "") {
-    // Current / New SEO (commented out):
-    // graphs.push(getServiceJsonLd(), getFaqPageJsonLd());
 
-    // Old SEO (restored from before commit 93aa79c):
-    graphs.push(getFaqPageJsonLd());
+  if (pathname === "/" || pathname === "") {
+    graphs.push(getServiceJsonLd(), getFaqPageJsonLd());
+  } else if (pathname === "/pricing") {
+    graphs.push(getServiceJsonLd());
+  } else if (pathname === "/resume-checker") {
+    graphs.push(getResumeCheckerJsonLd());
+  }
+
+  const breadcrumb = getBreadcrumbJsonLd(pathname);
+  if (breadcrumb) {
+    graphs.push(breadcrumb);
   }
 
   return (
