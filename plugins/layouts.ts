@@ -134,7 +134,30 @@ export function layoutWrapperPlugin(userOpts: HierarchicalLayoutOptions = {}): P
     });
 
     // import the actual page with a flag to skip re-wrapping
-    imports.push(`import Page from ${JSON.stringify(pagePath + NO_LAYOUT_QUERY)};`);
+    const noLayoutId = pagePath + NO_LAYOUT_QUERY;
+    imports.push(`import Page from ${JSON.stringify(noLayoutId)};`);
+
+    // Preserve React Router named route exports (meta, links, headers, loader, etc.)
+    const pageSource = fs.readFileSync(pagePath, 'utf-8');
+    const routeExports = [
+      'meta',
+      'links',
+      'headers',
+      'loader',
+      'clientLoader',
+      'action',
+      'clientAction',
+      'handle',
+      'shouldRevalidate',
+      'ErrorBoundary',
+    ].filter((name) =>
+      new RegExp(
+        `\\bexport\\s+(?:async\\s+)?(?:function|const|let|var)\\s+${name}\\b|\\bexport\\s*\\{[^}]*\\b${name}\\b`,
+      ).test(pageSource),
+    );
+    const reExportLine = routeExports.length
+      ? `export { ${routeExports.join(', ')} } from ${JSON.stringify(noLayoutId)};`
+      : '';
 
     if (routeParams.length > 0) {
       imports.push(
@@ -145,6 +168,7 @@ export function layoutWrapperPlugin(userOpts: HierarchicalLayoutOptions = {}): P
     /* ---------- module body ---------- */
     return `
 ${imports.join('\n')}
+${reExportLine}
 
 export default function WrappedPage(props) {
   ${routeParams.length > 0 ? 'const params = useParams();' : ''}

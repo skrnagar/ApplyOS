@@ -158,6 +158,42 @@ export default function SignInPage() {
               Schedule a call
             </a>
           </p>
+          <div className="mt-6 pt-5 border-t border-neutral-200/80 text-left">
+            <h2 className="text-sm font-semibold text-neutral-900 mb-2">
+              Inside your HireOrbital workspace
+            </h2>
+            <p className="text-xs text-neutral-600 leading-relaxed mb-3">
+              Your dashboard shows every step of your job search in one place. Sign in anytime to
+              see new jobs we sent for you and reply to your career assistant.
+            </p>
+            <ul className="space-y-1.5 text-xs text-neutral-600 mb-4 list-disc pl-4">
+              <li>View daily job applications sent on your behalf.</li>
+              <li>Check your resume score and updated LinkedIn profile tips.</li>
+              <li>See recruiter outreach emails, replies, and interview dates.</li>
+              <li>Update your target roles, pay range, and preferred cities anytime.</li>
+            </ul>
+            <p className="text-xs text-neutral-500 leading-relaxed mb-3">
+              Not ready to sign in yet? Test your resume score for free or compare our monthly
+              plans with no login needed. Your account data stays private and encrypted at all
+              times. If you forgot your password, click the reset link above to receive a quick
+              email link and get back into your workspace right away. Need extra help signing in?
+              Reach out to our support team anytime and we will help you connect fast.
+            </p>
+            <div className="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href="/" className="text-emerald-700 hover:underline">
+                Home
+              </a>
+              <a href="/resume-checker" className="text-emerald-700 hover:underline">
+                Free ATS resume checker
+              </a>
+              <a href="/pricing" className="text-emerald-700 hover:underline">
+                Pricing plans
+              </a>
+              <a href="/tools" className="text-emerald-700 hover:underline">
+                Career tools
+              </a>
+            </div>
+          </div>
         </>
       }
     >

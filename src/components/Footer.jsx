@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-neutral-900 font-bold mb-5 text-sm uppercase tracking-wide">Platform</h4>
+            <p className="text-neutral-900 font-bold mb-5 text-sm uppercase tracking-wide">Platform</p>
             <ul className="space-y-3 text-sm text-neutral-600">
               <li>
                 <Link to="/#how-it-works" className="hover:text-neutral-900 transition-colors">
@@ -91,7 +91,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-neutral-900 font-bold mb-5 text-sm uppercase tracking-wide">Resources</h4>
+            <p className="text-neutral-900 font-bold mb-5 text-sm uppercase tracking-wide">Resources</p>
             <ul className="space-y-3 text-sm text-neutral-600">
               <li>
                 <Link to="/#resources" className="hover:text-neutral-900 transition-colors">
@@ -122,7 +122,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-neutral-900 font-bold mb-5 text-sm uppercase tracking-wide">Company</h4>
+            <p className="text-neutral-900 font-bold mb-5 text-sm uppercase tracking-wide">Company</p>
             <ul className="space-y-3 text-sm text-neutral-600">
               <li>
                 <Link to="/" className="hover:text-neutral-900 transition-colors">

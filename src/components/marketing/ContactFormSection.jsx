@@ -75,7 +75,7 @@ export default function ContactFormSection() {
                   <Mail size={24} />
                 </div>
                 <div>
-                  <h4 className="text-lg font-semibold mb-1">Email Us</h4>
+                  <h3 className="text-lg font-semibold mb-1">Email Us</h3>
                   <a href={CONTACT_MAILTO} className="text-neutral-600 hover:text-emerald-700 transition-colors">
                     {CONTACT_EMAIL}
                   </a>
@@ -87,7 +87,7 @@ export default function ContactFormSection() {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h4 className="text-lg font-semibold mb-1">Global HQ</h4>
+                  <h3 className="text-lg font-semibold mb-1">Global HQ</h3>
                   <p className="text-neutral-600">
                     Operating remotely worldwide<br />
                     Supporting US Job Seekers

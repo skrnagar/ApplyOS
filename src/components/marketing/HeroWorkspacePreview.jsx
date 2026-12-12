@@ -170,9 +170,9 @@ export default function HeroWorkspacePreview({ className = "" }) {
           <header className="px-5 py-4 xl:px-6 border-b border-neutral-200/90 shrink-0">
             <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
               <div className="min-w-0 space-y-1.5">
-                <h3 className="text-lg xl:text-xl font-semibold tracking-tight text-neutral-900 leading-snug">
+                <p className="text-lg xl:text-xl font-semibold tracking-tight text-neutral-900 leading-snug">
                   {activeRole.title}
-                </h3>
+                </p>
                 <p className="text-sm text-neutral-500">
                   {activeRole.company} · {activeRole.location} · Full-time
                 </p>

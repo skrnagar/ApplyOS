@@ -76,6 +76,42 @@ export default function ResumeCheckerPage() {
               />
             </div>
           </div>
+
+          <section className="mt-16 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 mb-3">
+              What our free ATS resume check reviews
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
+              Most companies scan resumes with software before a human ever reads them. Our tool
+              checks your file in seconds so you can fix hidden mistakes and win more callbacks.
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm text-neutral-600 leading-relaxed">
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">File &amp; layout</h3>
+                <p>Makes sure hiring software can read your text cleanly without broken columns.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">Role keywords</h3>
+                <p>Checks if your skills and job titles match what recruiters search for today.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">Impact bullets</h3>
+                <p>Looks for clear numbers and results instead of vague job duties.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">Contact &amp; sections</h3>
+                <p>Verifies standard headings so parsers capture your work history accurately.</p>
+              </div>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+              <a href="/tools" className="text-emerald-700 hover:underline">
+                Browse more free career tools →
+              </a>
+              <a href="/pricing" className="text-emerald-700 hover:underline">
+                Let an assistant apply for you →
+              </a>
+            </div>
+          </section>
         </div>
       </div>
     </MarketingShell>

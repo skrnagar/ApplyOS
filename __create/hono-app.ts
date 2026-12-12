@@ -70,6 +70,20 @@ const app = new Hono();
 
 app.use('*', requestId());
 
+app.use('*', async (c, next) => {
+  await next();
+  c.header('X-Content-Type-Options', 'nosniff');
+  c.header('X-Frame-Options', 'SAMEORIGIN');
+  c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+  if (!c.res.headers.has('Content-Security-Policy')) {
+    const devWs = process.env.NODE_ENV === 'production' ? '' : ' ws://localhost:* ws://127.0.0.1:*';
+    c.header(
+      'Content-Security-Policy',
+      `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co${devWs} https://fonts.googleapis.com https://fonts.gstatic.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'`,
+    );
+  }
+});
+
 app.use('*', (c, next) => {
   const requestId = c.get('requestId');
   return als.run({ requestId }, () => next());

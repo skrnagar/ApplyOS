@@ -24,9 +24,7 @@ export default function useRedirectIfAuthenticated(options = {}) {
     navigate(destination, { replace: true });
   }, [user?.email, loading, authReady, enabled, destination, navigate]);
 
-  const checking =
-    enabled &&
-    (loading || (isSupabaseAuthEnabled() && authReady === false) || Boolean(user?.email));
+  const checking = enabled && Boolean(user?.email);
 
   return { checking, isAuthenticated: Boolean(user?.email) };
 }

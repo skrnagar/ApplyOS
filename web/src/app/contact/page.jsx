@@ -113,7 +113,7 @@ export default function ContactPage() {
                     <Mail size={24} />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold mb-1">Email Us</h4>
+                    <h2 className="text-lg font-semibold mb-1">Email Us</h2>
                     <a href={CONTACT_MAILTO} className="text-neutral-600 hover:text-emerald-700 transition-colors">
                       {CONTACT_EMAIL}
                     </a>
@@ -125,7 +125,7 @@ export default function ContactPage() {
                     <MessageCircle size={24} />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold mb-1">Schedule a Call</h4>
+                    <h2 className="text-lg font-semibold mb-1">Schedule a Call</h2>
                     <p className="text-neutral-600">
                       Add your Calendly or booking link here when ready.
                     </p>
@@ -139,7 +139,7 @@ export default function ContactPage() {
               <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 to-cyan-500/10 rounded-3xl blur-2xl transform -rotate-3 scale-105" />
               
               <div className="relative bg-white border border-neutral-200 rounded-3xl p-8 sm:p-10 shadow-xl">
-                <h3 className="text-2xl font-bold mb-6 text-neutral-900">Send a Message</h3>
+                <h2 className="text-2xl font-bold mb-6 text-neutral-900">Send a Message</h2>
                 
                 <form onSubmit={onSubmit} className="space-y-5">
                   {sent ? (
@@ -234,6 +234,45 @@ export default function ContactPage() {
               </div>
             </div>
             
+          </div>
+
+          {/* How we help */}
+          <div className="mt-16 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-sm">
+            <h2 className="text-xl font-semibold text-neutral-900 mb-3">
+              How our team helps you start faster
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-4">
+              Send us a quick note about the roles you want and your target start date. A career
+              specialist will review your goals and reply within one business day. We walk you
+              through how we fix your resume, clean up your LinkedIn profile, and apply to matching
+              roles every week. You can also check your resume score for free or compare our
+              monthly plans before we talk.
+            </p>
+            <div className="grid sm:grid-cols-3 gap-4 text-sm text-neutral-600 leading-relaxed mb-5">
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">Fast reply</h3>
+                <p>Write anytime and get clear answers from a real person within 24 hours.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">Clear plan fit</h3>
+                <p>We help you pick the right weekly job count for your budget and job market.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-neutral-900 mb-1">Easy start</h3>
+                <p>Upload your current resume and go live with your dedicated assistant in days.</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4 text-sm font-semibold">
+              <a href="/resume-checker" className="text-emerald-700 hover:underline">
+                Try the free ATS resume checker →
+              </a>
+              <a href="/pricing" className="text-emerald-700 hover:underline">
+                View pricing plans →
+              </a>
+              <a href="/tools" className="text-emerald-700 hover:underline">
+                Explore free career tools →
+              </a>
+            </div>
           </div>
 
           {/* Privacy and Terms */}

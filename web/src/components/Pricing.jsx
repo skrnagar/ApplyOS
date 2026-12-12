@@ -64,7 +64,8 @@ const plans = [
   },
 ];
 
-function PlanCard({ plan, billing, index }) {
+function PlanCard({ plan, billing, index, asPage = false }) {
+  const PlanTitleTag = asPage ? "h2" : "h3";
   const ref = useRef(null);
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -126,9 +127,9 @@ function PlanCard({ plan, billing, index }) {
               className="w-2 h-2 rounded-full shrink-0"
               style={{ background: plan.accent }}
             />
-            <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-neutral-500">
+            <PlanTitleTag className="text-xs font-semibold tracking-[0.2em] uppercase text-neutral-500">
               {plan.name}
-            </h3>
+            </PlanTitleTag>
           </div>
 
           <p className="text-sm text-neutral-600 mb-5">{plan.tagline}</p>
@@ -177,8 +178,9 @@ function PlanCard({ plan, billing, index }) {
   );
 }
 
-export default function Pricing() {
+export default function Pricing({ asPage = false } = {}) {
   const [billing, setBilling] = useState("monthly");
+  const HeadingTag = asPage ? motion.h1 : motion.h2;
 
   return (
     <section id="pricing" className="relative py-20 md:py-28">
@@ -192,7 +194,7 @@ export default function Pricing() {
           >
             Pricing
           </motion.p>
-          <motion.h2
+          <HeadingTag
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -200,7 +202,7 @@ export default function Pricing() {
             className="text-3xl md:text-5xl font-semibold tracking-tight text-neutral-900 text-balance"
           >
             Investment in your future.
-          </motion.h2>
+          </HeadingTag>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -241,7 +243,7 @@ export default function Pricing() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5 max-w-7xl mx-auto">
           {plans.map((plan, i) => (
-            <PlanCard key={plan.name} plan={plan} billing={billing} index={i} />
+            <PlanCard key={plan.name} plan={plan} billing={billing} index={i} asPage={asPage} />
           ))}
         </div>
       </div>

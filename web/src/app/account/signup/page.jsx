@@ -153,6 +153,39 @@ export default function SignUpPage() {
               Schedule a call
             </a>
           </p>
+          <div className="mt-6 pt-5 border-t border-neutral-200/80 text-left">
+            <h2 className="text-sm font-semibold text-neutral-900 mb-2">
+              Start your job search pipeline in minutes
+            </h2>
+            <p className="text-xs text-neutral-600 leading-relaxed mb-3">
+              Open a free account to see how HireOrbital helps you land interviews faster. Upload
+              your resume once and let our team handle the daily work of applying to jobs.
+            </p>
+            <ul className="space-y-1.5 text-xs text-neutral-600 mb-4 list-disc pl-4">
+              <li>Get a dedicated assistant who sends tailored job applications for you.</li>
+              <li>Improve your resume layout and keywords so hiring software reads it clearly.</li>
+              <li>Track every application, follow-up message, and interview in one place.</li>
+              <li>Start free today and pick a monthly or yearly plan only when you are ready.</li>
+            </ul>
+            <p className="text-xs text-neutral-500 leading-relaxed mb-3">
+              Your profile and resume files stay private. We never share your personal details
+              without your approval, and you can pause or cancel your job search anytime.
+            </p>
+            <div className="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href="/" className="text-emerald-700 hover:underline">
+                Home
+              </a>
+              <a href="/resume-checker" className="text-emerald-700 hover:underline">
+                Free ATS resume checker
+              </a>
+              <a href="/pricing" className="text-emerald-700 hover:underline">
+                View plans
+              </a>
+              <a href="/tools" className="text-emerald-700 hover:underline">
+                Career guides
+              </a>
+            </div>
+          </div>
         </>
       }
     >
